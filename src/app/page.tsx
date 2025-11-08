@@ -6,7 +6,7 @@ import ContactPage from "./contact/page";
 import CoursesPage from "./courses/page";
 import AboutPage from "./about/page";
 import DarkCommunitySection from "./components/DarkCommunitySection";
-import CareerSection from "./career/page";
+import CareerSection from "./components/CareerSection";
 
 export default function HomePage() {
   return (

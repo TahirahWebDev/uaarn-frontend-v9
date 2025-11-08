@@ -1,20 +1,38 @@
-import { ReactNode } from 'react'
+import React from 'react';
 
-interface Props {
-  children: ReactNode
-  isUser?: boolean
+// The ChatBubble component needs to accept either children (for standard text/LoadingDots)
+// OR dangerouslySetInnerHTML (for formatted HTML text)
+interface ChatBubbleProps {
+  children?: React.ReactNode;
+  isUser: boolean;
+  dangerouslySetInnerHTML?: { __html: string };
 }
 
-export default function ChatBubble({ children, isUser }: Props) {
+export default function ChatBubble({ children, isUser, dangerouslySetInnerHTML }: ChatBubbleProps) {
+  
+  // 1. Conditional CSS Classes based on isUser prop
+  const bubbleClasses = isUser
+    ? "bg-blue-600 text-white rounded-tr-sm self-end" // User: Blue, right-aligned
+    : "bg-slate-100 text-slate-800 rounded-tl-sm self-start"; // AI: Light neutral, left-aligned
+
+  const layoutClasses = isUser
+    ? "justify-end" // Aligns message container to the right
+    : "justify-start"; // Aligns message container to the left
+
   return (
-    <div className={`flex ${isUser ? 'justify-end' : 'justify-start'} mb-4`}>
-      <div className={`max-w-2xl px-6 py-4 rounded-3xl shadow-md ${
-        isUser 
-          ? 'bg-primary text-white' 
-          : 'bg-white border border-gray-200 text-gray-800'
-      }`}>
-        <div className="prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: children as string }} />
+    <div className={`flex w-full mt-4 ${layoutClasses}`}>
+      <div 
+        className={`max-w-[80%] md:max-w-[70%] p-4 text-sm rounded-xl shadow-sm transition duration-150 ${bubbleClasses}`}
+      >
+        {/* 2. Rendering Content */}
+        {dangerouslySetInnerHTML ? (
+          // If formatted HTML is provided, render it using dangerouslySetInnerHTML
+          <div dangerouslySetInnerHTML={dangerouslySetInnerHTML} />
+        ) : (
+          // Otherwise, render regular children (e.g., LoadingDots component)
+          children
+        )}
       </div>
     </div>
-  )
+  );
 }
